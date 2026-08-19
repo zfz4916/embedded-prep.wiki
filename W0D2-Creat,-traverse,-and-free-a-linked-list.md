@@ -2,7 +2,7 @@
 A node is divided into two parts: one is the data and the other is the address of the next node.
 
 ### 2.Creat
-This projram uses the head insertion method. The parameter is this new node's data and the previous node.
+This program uses the head insertion method. The parameter is this new node's data and the previous node.
 
 First, I mallocated a memeoy for my new node. To be invoked by other function, we need use the heap instead of the stack. Steak justs saving a spot for this node, if allocated it on teh steaks, the node will disappears as soon as the functions ends. And the pointor I get outside becomes a dangling pointor. So, I should use the heap.
 
