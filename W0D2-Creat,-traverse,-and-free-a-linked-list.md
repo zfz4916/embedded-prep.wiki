@@ -1,5 +1,5 @@
 ### 1.Struct
-A node is divided int two parts: one is the data and the other is the address of the next node.
+A node is divided into two parts: one is the data and the other is the address of the next node.
 
 ### 2.Creat
 This projram uses the head insertion method. The parameter is this new node's data and the previous node.
