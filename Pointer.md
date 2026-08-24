@@ -80,7 +80,7 @@ a. Adding or subtracting an integer from a pointer (+, +=, -, -=)
 
 b. Incrementing or decrementing a pointer (++/--) 
 
-c. Subtracting two pointers: `p1 - p2 = (address1 - address2)/sizeof(tpye)`. It means how many elements between these two pointers.
+c. Subtracting two pointers: `p1 - p2 = (address1 - address2)/sizeof(tpye)`. It means how many elements between these two pointers. Take care:  the C allows you to obtain the address of the element immediately following the last element of an array, provided that you do not dereference it.
 
 `*p++` is commonly used for continuous space in array-based data structures. The priority of * is not higher than ++. So the mean of *p++ is that retrieve the data referenced by p; after completing this, move p to the next position.
 
