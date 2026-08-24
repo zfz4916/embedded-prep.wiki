@@ -5,13 +5,13 @@ int i = 1;    //假设i的addr是0x1000，那么在0x1000写入的data是1
 int *p = i;   //p 实际存储的是0x1000， *p的data才是1
 ```
 
-### Why use pointer
+### 1. Why use pointer
 
 a. When a function need return multiple data, use pointer can modify data directly.
 
 b. By returning data via a pointer, the function can indicate its state by returning specific values such as 0, -1, true, or false.
 
-### ATTENTION
+### 2. ATTENTION
 
 a. The pointer should not be used if it has not been initialized. At this time, this pointer's data is a random data. If give a value directly to it, it's mean change the address's data to this value. If the content of this address cannot be modified, a serious error will occur.
 
@@ -36,7 +36,7 @@ An array variable itself represents an address; therefore, an array variable is 
 
 Arrary is a `const pointer` so it can not be assigned.
 
-#### const
+#### 3. const
 If a pointer is const, it's mean when this pointer get the address of a variable, it casn not point others.
 
 If a pointer point a const, we can not change the varilablle by this pointer(it dosen't make this varilable become a const).
@@ -50,7 +50,10 @@ const int * p = &i;
 i = 1;   //OK
 p = &j;  //OK
 ```
-TIPS · How to determine who is `const`:
+
+The array variable is already a const pointer; the `const` keyword here indicates that each element of the array is of type `const int`. Therefore, the value must be assigned through initialization.
+
+#### TIPS · How to determine who is `const`:
 
 Check whether the `const` keyword appears before or after the `*`.
 
@@ -59,9 +62,6 @@ const int * p1 = &i;  *p1 can not be changed.
 int const * p2 = &i;  *p2 can not be changed.
 
 int * const p3 = &i;  p3 can not be changed.
-
-
-The array variable is already a const pointer; the `const` keyword here indicates that each element of the array is of type `const int`. Therefore, the value must be assigned through initialization.
 
 
 
