@@ -35,7 +35,7 @@ b. char* p = "hello";
     `sizeop(p)`: acquire the size of pointer itself(8 or 4).
     `strlen(p)`: obtain the length of string(5).
 
-#### Take care
+#### ATTENTION
 
 a. The return type is `size_t`, if use `int`, bugs may occur due to signed/unsigned conversion issues.
 
