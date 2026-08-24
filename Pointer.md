@@ -30,9 +30,18 @@ int sum(int [], int);
 An array variable itself represents an address; therefore, an array variable is a special type of pointer.
 `int a[10]; int *p = a`At this time we don't need `&` to get address. But the element of array is variable, so we need use `&` : `a == &a[0]`
 
-`[]` can be used by both of array and pointer: `*p <==> p[0] <==> a[0] <==> *a`
+`[]` can be used by both of array and pointer: `*p <==> p[0] <==> a[0] <==> *a`. *p, p[0], a[0], and *a all represent the value of the first element of the array; whereas the standalone variable a refers to a pointer (address) pointing to the first element.
+
+```c
+int a[10] = {0};
+int *p = a;     // is equivalent to：p = a;
+```
+
+`a` is cast to an address of type `int*` (i.e., `&a[0]`), and this address is stored in the pointer variable `p`; however, `*p` is not at all involved in the assignment.
 
 `*` can be used by both of array and pointer: `*a = 1; <==> a[0] = 1;`
+
+`*p = a; *(p + n) == a[n];`
 
 Arrary is a `const pointer` so it can not be assigned.
 
@@ -63,6 +72,15 @@ int const * p2 = &i;  *p2 can not be changed.
 
 int * const p3 = &i;  p3 can not be changed.
 
+### 4. arithmetic
 
+These arithmetic operations can be applied to pointers: 
 
+a. Adding or subtracting an integer from a pointer (+, +=, -, -=) 
+
+b. Incrementing or decrementing a pointer (++/--) 
+
+c. Subtracting two pointers: `p1 - p2 = (address1 - address2)/sizeof(tpye)`. It means how many elements between these two pointers.
+
+`*p++` is commonly used for continuous space in array-based data structures. The priority of * is not higher than ++. So the mean of *p++ is that retrieve the data referenced by p; after completing this, move p to the next position.
 
