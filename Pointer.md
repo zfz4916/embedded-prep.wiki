@@ -36,7 +36,7 @@ An array variable itself represents an address; therefore, an array variable is 
 
 Arrary is a `const pointer` so it can not be assigned.
 
-#### 3. const
+### 3. const
 If a pointer is const, it's mean when this pointer get the address of a variable, it casn not point others.
 
 If a pointer point a const, we can not change the varilablle by this pointer(it dosen't make this varilable become a const).
