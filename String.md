@@ -14,6 +14,8 @@ The input data is first transmitted to the shell; after being processed by the s
 
 ### 3. strlen
 
+
+
 `size_t strlen(const char *s)` return the number of string (don't include '\0'). By contraries, `sizeof` return the number of string including '\0'.
 
 ### 4. strcmp
@@ -22,7 +24,13 @@ The input data is first transmitted to the shell; after being processed by the s
 
 The comparison between two strings is always false, because the two strings do not occupy the same memory address. When using the '==' operator for comparison, the comparison is based on the memory addresses of the strings.So we need strcmp.
 
-### 5. strcpy
+#### 4.1 strncmp
+
+`int strncmp(const char * s1, const char *s2, size_t n);` 
+
+'n' means just compare the first n.
+
+### 5. strcpy (unsafe)
 
 `char * strcpy(char * restrict dst, const char * restrict src);` copy src to dst. Resreict means src and dst do not overlap(their addresses do not share any common parts). Finally it return dst.
 
@@ -30,5 +38,37 @@ The comparison between two strings is always false, because the two strings do n
 char * dst = (char *)malloc(strlen(src)+1);
 dst = strcpy(dst, src);
 ```
+#### 5.1 strncpy (safe)
 
-### 6. strcat
+`char * strncpy(char * restrict dst, const char *restrict src, size_t n);1`
+'n' means the number to be computed.
+
+### 6. strcat (unsafe)
+
+` char * strcat(char * restrict s1, const char * restrict s2);` append s2 to the end of s1, forming a longer string. It finally return s1. Attention: s1 must have enough space.
+
+#### 6.1 strncat(safe)
+
+`char * strncat(char * restrict s1, const char * restrict s2, size_t n);`
+'n' means the number to be computed.
+
+### 7. strchr strrchr
+
+`char * strchr(const char * s, int c);`
+
+The position of the first occurrence of c from the left
+
+`char * strrchr(const char * s, int c);`
+
+The position of the first occurrence of c from the right.
+
+### 8. strstr strcasestr
+
+`char * strstr(const char *s1, const char *s2);`
+
+The position of the first occurrence of string s2 from the left.
+
+`char * strcasestr(const char *s1, const char *s2);`
+
+The position of the first occurrence of string s2 from the left. At teh same time, it 
+ignore case.
