@@ -22,4 +22,13 @@ The input data is first transmitted to the shell; after being processed by the s
 
 The comparison between two strings is always false, because the two strings do not occupy the same memory address. When using the '==' operator for comparison, the comparison is based on the memory addresses of the strings.So we need strcmp.
 
+### 5. strcpy
 
+`char * strcpy(char * restrict dst, const char * restrict src);` copy src to dst. Resreict means src and dst do not overlap(their addresses do not share any common parts). Finally it return dst.
+
+```c
+char * dst = (char *)malloc(strlen(src)+1);
+dst = strcpy(dst, src);
+```
+
+### 6. strcat
