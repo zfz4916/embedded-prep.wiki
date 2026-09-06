@@ -11,6 +11,8 @@ a. When a function need return multiple data, use pointer can modify data direct
 
 b. By returning data via a pointer, the function can indicate its state by returning specific values such as 0, -1, true, or false.
 
+c. If we want to pass a structure into a function, passing the structure itself directly incurs relatively high overhead. Therefore, passing a pointer is more lightweight.
+
 ### 2. ATTENTION
 
 a. The pointer should not be used if it has not been initialized. At this time, this pointer's data is a random data. If give a value directly to it, it's mean change the address's data to this value. If the content of this address cannot be modified, a serious error will occur.
